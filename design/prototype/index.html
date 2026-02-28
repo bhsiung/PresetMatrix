@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PresetMatrix Visual Design Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f1113;
+        --panel: #171a1e;
+        --panel-2: #1d2126;
+        --hover: #232931;
+        --border: #2d333a;
+        --text: #f3f5f7;
+        --text-2: #a8b0ba;
+        --accent: #19c37d;
+        --warn: #ffb020;
+        --danger: #ff6363;
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(1200px 500px at 20% -20%, #1d242c 0%, transparent 55%),
+          radial-gradient(1000px 500px at 120% -10%, #1a2830 0%, transparent 50%),
+          var(--bg);
+      }
+
+      .wrap {
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 24px;
+        display: grid;
+        gap: 24px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        background: linear-gradient(180deg, #1c2128, #15191d);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+
+      .brand-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: linear-gradient(130deg, #19c37d, #d3ff70);
+        box-shadow: 0 0 18px rgba(25, 195, 125, 0.6);
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        border: 1px solid var(--border);
+        background: #21262d;
+        color: var(--text);
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        cursor: default;
+      }
+
+      .btn.primary {
+        background: linear-gradient(180deg, #24cf88, #16ad6f);
+        color: #04120b;
+        border-color: #2ee79b;
+        font-weight: 600;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 18px;
+      }
+
+      .panel {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .sidebar {
+        padding: 14px;
+      }
+
+      .side-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .chip {
+        display: inline-block;
+        border: 1px solid #344050;
+        color: #a6c3ff;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        margin-right: 6px;
+        margin-bottom: 6px;
+      }
+
+      .wall {
+        padding: 14px;
+      }
+
+      .wall-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .wall-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 20px;
+      }
+
+      .photos {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        position: relative;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #111417;
+      }
+
+      .thumb {
+        aspect-ratio: 4 / 3;
+        background: linear-gradient(155deg, #2a3f53, #1f2f39 30%, #31433d 100%);
+      }
+
+      .thumb.t2 { background: linear-gradient(150deg, #5b3a2f, #2f2e3b 55%, #2f4f4d); }
+      .thumb.t3 { background: linear-gradient(130deg, #364945, #2f3d56 50%, #754a3b); }
+      .thumb.t4 { background: linear-gradient(120deg, #2c3a47, #3f2f2a 55%, #59663d); }
+
+      .meta {
+        padding: 10px;
+      }
+
+      .name {
+        font-size: 12px;
+        color: var(--text);
+      }
+
+      .sub {
+        margin-top: 5px;
+        font-size: 11px;
+        color: var(--text-2);
+      }
+
+      .select {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 1px solid #95a0ad;
+        background: rgba(0, 0, 0, 0.35);
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(11, 13, 16, 0.92), rgba(11, 13, 16, 0.4));
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .overlay-title {
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .overlay-mono {
+        font-size: 10px;
+        color: #d8dee7;
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      .preset-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .preset {
+        border: 1px solid #3d4a58;
+        border-radius: 999px;
+        font-size: 10px;
+        padding: 3px 7px;
+        color: #c8d5e6;
+      }
+
+      .selection-bar {
+        margin-top: 12px;
+        border: 1px solid #2d4a3a;
+        background: #15241e;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .editor-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr 1fr;
+        gap: 16px;
+      }
+
+      .editor-panel {
+        padding: 14px;
+      }
+
+      .tool-group {
+        margin-bottom: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        background: var(--panel-2);
+      }
+
+      .tool-head {
+        font-size: 12px;
+        color: #d8dde4;
+        margin-bottom: 8px;
+      }
+
+      .slider {
+        height: 5px;
+        border-radius: 999px;
+        background: #2f363e;
+        position: relative;
+        margin: 7px 0;
+      }
+
+      .slider::after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        left: 58%;
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+
+      .canvas {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        aspect-ratio: 4 / 5;
+        background:
+          linear-gradient(160deg, rgba(55, 77, 102, 0.25), rgba(10, 10, 10, 0.4)),
+          linear-gradient(150deg, #30434f, #273742 50%, #6b4739);
+      }
+
+      .filmstrip {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+
+      .film {
+        aspect-ratio: 4 / 3;
+        border-radius: 8px;
+        border: 1px solid #39434e;
+        background: #24303a;
+      }
+
+      .batch {
+        padding: 14px;
+      }
+
+      .batch-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .batch-block {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        background: var(--panel-2);
+        min-height: 132px;
+      }
+
+      .batch-title {
+        font-size: 12px;
+        color: #d9e0e8;
+        margin-bottom: 8px;
+      }
+
+      .line {
+        height: 9px;
+        background: #2b323a;
+        border-radius: 4px;
+        margin: 6px 0;
+      }
+
+      .progress {
+        height: 8px;
+        border-radius: 999px;
+        background: #2b333b;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+
+      .progress > span {
+        display: block;
+        width: 72%;
+        height: 100%;
+        background: linear-gradient(90deg, #19c37d, #84f5bd);
+      }
+
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .photos {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .editor-layout {
+          grid-template-columns: 1fr;
+        }
+        .batch-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <div class="brand"><span class="brand-dot"></span>PresetMatrix Design Prototype</div>
+        <div class="top-actions">
+          <button class="btn">Import</button>
+          <button class="btn">Presets</button>
+          <button class="btn primary">Batch Apply</button>
+        </div>
+      </div>
+
+      <section class="layout">
+        <aside class="panel sidebar">
+          <div class="side-title">Filters</div>
+          <div class="chip">Edited</div>
+          <div class="chip">Unedited</div>
+          <div class="chip">Preset: Golden Film</div>
+          <div class="chip">Preset: Clean Street</div>
+          <div class="side-title" style="margin-top: 16px">Folders</div>
+          <div class="line"></div>
+          <div class="line" style="width: 80%"></div>
+          <div class="line" style="width: 70%"></div>
+        </aside>
+
+        <div class="panel wall">
+          <div class="wall-head">
+            <div class="wall-title">Photo Wall (Default First Screen)</div>
+            <div style="font-size: 12px; color: var(--text-2)">24 selected from 240 local photos</div>
+          </div>
+
+          <div class="photos">
+            <article class="card">
+              <div class="thumb"></div>
+              <div class="select"></div>
+              <div class="meta">
+                <div class="name">IMG_2041.CR3</div>
+                <div class="sub">Preset: Urban Film / Edited</div>
+              </div>
+              <div class="overlay">
+                <div class="overlay-title">Applied: Urban Film</div>
+                <div class="overlay-mono">Exp +0.30  Con +14  Temp -6  Curve S2</div>
+                <div class="preset-list">
+                  <span class="preset">Golden Film</span>
+                  <span class="preset">Street Soft</span>
+                  <span class="preset">Neutral Pro</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="thumb t2"></div>
+              <div class="select"></div>
+              <div class="meta">
+                <div class="name">IMG_2042.CR3</div>
+                <div class="sub">Preset: Clean Street</div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="thumb t3"></div>
+              <div class="select"></div>
+              <div class="meta">
+                <div class="name">IMG_2043.CR3</div>
+                <div class="sub">Edited</div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="thumb t4"></div>
+              <div class="select"></div>
+              <div class="meta">
+                <div class="name">IMG_2044.CR3</div>
+                <div class="sub">No preset</div>
+              </div>
+            </article>
+          </div>
+
+          <div class="selection-bar">
+            <span>Multi-select active: 24 photos</span>
+            <span>Actions: Apply Preset | Copy From Source | Clear</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel editor-panel">
+        <div class="wall-title" style="margin-bottom: 10px">Editor Workspace (Single Photo)</div>
+        <div class="editor-layout">
+          <div>
+            <div class="tool-group">
+              <div class="tool-head">Light</div>
+              <div class="slider"></div>
+              <div class="slider"></div>
+              <div class="slider"></div>
+            </div>
+            <div class="tool-group">
+              <div class="tool-head">Color</div>
+              <div class="slider"></div>
+              <div class="slider"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="canvas"></div>
+            <div class="filmstrip">
+              <div class="film"></div>
+              <div class="film"></div>
+              <div class="film"></div>
+              <div class="film"></div>
+              <div class="film"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="tool-group">
+              <div class="tool-head">Preset</div>
+              <div class="line"></div>
+              <div class="line" style="width: 84%"></div>
+              <div class="line" style="width: 74%"></div>
+            </div>
+            <div class="tool-group">
+              <div class="tool-head">Worker Status</div>
+              <div style="font-size: 12px; color: var(--text-2)">Full-size render in worker...</div>
+              <div class="progress"><span></span></div>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 10px">
+              <button class="btn">Apply</button>
+              <button class="btn primary">Save as Preset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel batch">
+        <div class="wall-title">Batch Apply Panel</div>
+        <div class="batch-grid">
+          <div class="batch-block">
+            <div class="batch-title">Source</div>
+            <div class="line"></div>
+            <div class="line" style="width: 88%"></div>
+            <div class="line" style="width: 72%"></div>
+          </div>
+          <div class="batch-block">
+            <div class="batch-title">Scope</div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line" style="width: 68%"></div>
+          </div>
+          <div class="batch-block">
+            <div class="batch-title">Execution</div>
+            <div style="font-size: 12px; color: var(--text-2)">Applying preset to 24 photos</div>
+            <div class="progress"><span></span></div>
+            <div style="display: flex; gap: 8px; margin-top: 10px">
+              <button class="btn">Cancel</button>
+              <button class="btn primary">Apply to 24</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

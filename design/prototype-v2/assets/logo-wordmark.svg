@@ -1,0 +1,14 @@
+<svg width="980" height="200" viewBox="0 0 980 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wm" x1="60" y1="30" x2="920" y2="170" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8EEF9"/>
+      <stop offset="0.6" stop-color="#D8E2F6"/>
+      <stop offset="1" stop-color="#BFD0F7"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="16" width="168" height="168" rx="42" fill="#0D1117"/>
+  <rect x="16" y="22" width="156" height="156" rx="36" fill="#BFD9FF" fill-opacity="0.12"/>
+  <path d="M52 136V66H90C108 66 122 77 122 94C122 114 106 126 86 126H68V136H52Z" fill="#EAF2FF"/>
+  <path d="M122 136L102 104L122 70H142L122 104L142 136H122Z" fill="#EAF2FF"/>
+  <text x="206" y="122" fill="url(#wm)" font-family="SF Pro Display, Inter, system-ui, sans-serif" font-size="88" font-weight="600" letter-spacing="0.5">PresetMatrix</text>
+</svg>

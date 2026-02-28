@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Node/Web
+node_modules/
+dist/
+build/
+.cache/
+
+# Env
+.env
+.env.*

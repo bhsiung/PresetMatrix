@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PresetMatrix V2 - Premium Visual Direction</title>
+    <style>
+      :root {
+        --bg: #f4f6fb;
+        --bg-2: #eef2f8;
+        --card: rgba(255, 255, 255, 0.82);
+        --card-strong: rgba(255, 255, 255, 0.94);
+        --line: rgba(12, 24, 46, 0.1);
+        --text: #0f1728;
+        --text-2: #5b667b;
+        --accent: #2f6bff;
+        --accent-2: #37b8ff;
+        --ok: #24b36b;
+        --shadow: 0 18px 50px rgba(15, 35, 70, 0.14);
+        --radius-xl: 30px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --space-1: 8px;
+        --space-2: 12px;
+        --space-3: 18px;
+        --space-4: 24px;
+        --space-5: 32px;
+        --space-6: 40px;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(900px 300px at 20% -15%, rgba(96, 157, 255, 0.14), transparent 60%),
+          radial-gradient(1200px 420px at 100% 0%, rgba(55, 184, 255, 0.11), transparent 58%),
+          linear-gradient(180deg, var(--bg), var(--bg-2));
+      }
+
+      .page {
+        max-width: 1460px;
+        margin: 0 auto;
+        padding: 30px;
+        display: grid;
+        gap: var(--space-4);
+      }
+
+      .topbar {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+        padding: 18px 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 600;
+        font-size: 24px;
+        letter-spacing: -0.02em;
+      }
+
+      .gradient-text {
+        background: linear-gradient(110deg, #eef4ff 0%, #c7d8ff 45%, #96e6ff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+      }
+
+      .actions { display: flex; gap: var(--space-2); }
+
+      .btn {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 15px;
+        background: white;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .btn.primary {
+        color: #fff;
+        background: linear-gradient(120deg, var(--accent), var(--accent-2));
+        border: none;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: var(--space-4);
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+      }
+
+      .sidebar {
+        padding: var(--space-4);
+      }
+
+      .kicker {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #75809a;
+        margin-bottom: var(--space-2);
+      }
+
+      .title {
+        font-size: 28px;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+
+      .title.gradient {
+        background: linear-gradient(115deg, #0f1728 0%, #2f6bff 52%, #28b4ff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid #d7e2f7;
+        background: rgba(255,255,255,0.75);
+        margin: 0 6px 8px 0;
+        font-size: 13px;
+        color: #24304b;
+      }
+
+      .muted { color: var(--text-2); font-size: 14px; line-height: 1.6; }
+
+      .wall { padding: var(--space-4); }
+
+      .wall-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+
+      .wall-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-3);
+      }
+
+      .photo {
+        border: 1px solid #dbe4f3;
+        background: var(--card-strong);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .thumb {
+        aspect-ratio: 4 / 3;
+        background: linear-gradient(140deg, #c8d4eb, #9caed3 45%, #8aa7b8);
+      }
+      .thumb.t2 { background: linear-gradient(130deg, #d9d0cc, #b4a0b0 50%, #9eb6c2); }
+      .thumb.t3 { background: linear-gradient(120deg, #c2cdd4, #9badc8 55%, #c8b0a1); }
+      .thumb.t4 { background: linear-gradient(120deg, #bdc8d5, #9ea8b9 55%, #c7b88c); }
+
+      .meta { padding: 12px; }
+      .meta .name { font-size: 13px; font-weight: 500; }
+      .meta .sub { margin-top: 5px; font-size: 12px; color: #6d7892; }
+
+      .check {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        border: 1px solid rgba(18, 36, 68, 0.35);
+        background: rgba(255,255,255,0.8);
+      }
+
+      .hover-panel {
+        position: absolute;
+        inset: auto 10px 10px 10px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.5);
+        background: rgba(17, 24, 39, 0.82);
+        color: #e8efff;
+        padding: 10px;
+      }
+
+      .hover-panel .h1 { font-size: 12px; font-weight: 600; }
+      .hover-panel .h2 { font-size: 11px; opacity: 0.85; margin-top: 5px; }
+      .mini-pills { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+      .mini-pills span { font-size: 10px; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(190,210,255,0.35); }
+
+      .selection {
+        margin-top: var(--space-3);
+        border-radius: var(--radius-md);
+        border: 1px solid #cae8d8;
+        background: #ecfaf2;
+        color: #114428;
+        padding: 13px 15px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+
+      .section {
+        padding: var(--space-4);
+      }
+
+      .editor {
+        display: grid;
+        grid-template-columns: 1fr 1.45fr 1fr;
+        gap: var(--space-4);
+      }
+
+      .block {
+        border: 1px solid #dde6f4;
+        border-radius: var(--radius-lg);
+        padding: var(--space-3);
+        background: var(--card-strong);
+      }
+
+      .block h4 {
+        margin: 0 0 10px 0;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .slider {
+        height: 6px;
+        border-radius: 999px;
+        background: #dbe4f2;
+        margin: 10px 0;
+        position: relative;
+      }
+
+      .slider::after {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: 60%;
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: linear-gradient(130deg, var(--accent), var(--accent-2));
+        box-shadow: 0 4px 12px rgba(47, 107, 255, 0.4);
+      }
+
+      .canvas {
+        border-radius: 24px;
+        border: 1px solid #d8e2f1;
+        aspect-ratio: 4 / 5;
+        background: linear-gradient(140deg, #cad6e7, #a7bed7 45%, #bb9e95);
+      }
+
+      .filmstrip { margin-top: var(--space-3); display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      .film { border-radius: 12px; border: 1px solid #d7e0ef; aspect-ratio: 4 / 3; background: #d6deeb; }
+
+      .status {
+        border: 1px solid #dce7f7;
+        background: #f8fbff;
+        border-radius: 14px;
+        padding: 12px;
+        font-size: 13px;
+        color: #3a4d70;
+      }
+
+      .progress { margin-top: 8px; height: 8px; border-radius: 999px; background: #dbe6f8; overflow: hidden; }
+      .progress span { display: block; width: 70%; height: 100%; background: linear-gradient(90deg, #2f6bff, #37b8ff); }
+
+      .batch {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: var(--space-3);
+      }
+
+      @media (max-width: 1180px) {
+        .grid { grid-template-columns: 1fr; }
+        .wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .editor { grid-template-columns: 1fr; }
+        .batch { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div class="brand">
+          <img src="./assets/logo-mark.svg" alt="PresetMatrix logo" />
+          <span class="gradient-text">PresetMatrix</span>
+        </div>
+        <div class="actions">
+          <button class="btn">Import</button>
+          <button class="btn">Presets</button>
+          <button class="btn primary">Batch Apply</button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <aside class="panel sidebar">
+          <div class="kicker">Photo Library</div>
+          <h1 class="title">Start From Local Photos</h1>
+          <p class="muted">Default entry is the photo wall. Select one image to edit, then reuse the same settings across the set.</p>
+          <div style="margin-top: 20px;">
+            <span class="pill">Edited</span>
+            <span class="pill">Unedited</span>
+            <span class="pill">Preset: Golden Film</span>
+            <span class="pill">Preset: Neutral Pro</span>
+          </div>
+        </aside>
+
+        <div class="panel wall">
+          <div class="wall-head">
+            <div>
+              <div class="kicker">Default Screen</div>
+              <h2 class="title gradient" style="font-size:26px; margin-top: 2px;">Photo Wall</h2>
+            </div>
+            <div class="muted">24 selected from 240 photos</div>
+          </div>
+
+          <div class="wall-grid">
+            <article class="photo">
+              <div class="thumb"></div>
+              <div class="check"></div>
+              <div class="meta">
+                <div class="name">IMG_2041.CR3</div>
+                <div class="sub">Preset: Urban Film</div>
+              </div>
+              <div class="hover-panel">
+                <div class="h1">Applied: Urban Film</div>
+                <div class="h2">Exp +0.3, Contrast +14, Temp -6, Curve S2</div>
+                <div class="mini-pills"><span>Golden Film</span><span>Street Soft</span><span>Neutral Pro</span></div>
+              </div>
+            </article>
+
+            <article class="photo">
+              <div class="thumb t2"></div>
+              <div class="check"></div>
+              <div class="meta"><div class="name">IMG_2042.CR3</div><div class="sub">Preset: Clean Street</div></div>
+            </article>
+            <article class="photo">
+              <div class="thumb t3"></div>
+              <div class="check"></div>
+              <div class="meta"><div class="name">IMG_2043.CR3</div><div class="sub">Edited</div></div>
+            </article>
+            <article class="photo">
+              <div class="thumb t4"></div>
+              <div class="check"></div>
+              <div class="meta"><div class="name">IMG_2044.CR3</div><div class="sub">No preset</div></div>
+            </article>
+          </div>
+
+          <div class="selection">
+            <span>Multi-select active: 24 photos</span>
+            <span>Apply preset | Copy settings from source | Clear</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel section">
+        <div class="kicker">Single Photo Workspace</div>
+        <h2 class="title gradient" style="font-size:26px; margin-top: 2px; margin-bottom: 20px;">Editor</h2>
+
+        <div class="editor">
+          <div class="block">
+            <h4>Light</h4>
+            <div class="slider"></div>
+            <div class="slider"></div>
+            <div class="slider"></div>
+            <h4 style="margin-top: 16px;">Color</h4>
+            <div class="slider"></div>
+            <div class="slider"></div>
+          </div>
+
+          <div>
+            <div class="canvas"></div>
+            <div class="filmstrip">
+              <div class="film"></div>
+              <div class="film"></div>
+              <div class="film"></div>
+              <div class="film"></div>
+              <div class="film"></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h4>Preset + Worker Status</h4>
+            <div class="status">
+              Full-size processing runs in worker while UI stays responsive.
+              <div class="progress"><span></span></div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top: 14px;">
+              <button class="btn">Apply</button>
+              <button class="btn primary">Save as Preset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel section">
+        <div class="kicker">Multi-Select Workflow</div>
+        <h2 class="title gradient" style="font-size:26px; margin-top: 2px; margin-bottom: 20px;">Batch Apply</h2>
+        <div class="batch">
+          <div class="block"><h4>Source</h4><p class="muted">Use existing preset or settings from one selected source photo.</p></div>
+          <div class="block"><h4>Scope</h4><p class="muted">Choose target photos and include/exclude setting groups.</p></div>
+          <div class="block"><h4>Execution</h4><p class="muted">Preview on sample, then apply to N photos with progress and cancel.</p></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
